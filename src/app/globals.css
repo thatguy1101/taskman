@@ -324,3 +324,9 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* taskman-pr-batch:ui/dialog-backdrop-rendering-20261225-162722 */
+.modal-backdrop {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
