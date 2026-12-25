@@ -1,0 +1,1 @@
+export function getTaskProgressLabel(status: string): string { return ({ Todo: "Not started", "In progress": "Underway", Review: "Awaiting review", Done: "Completed" } as Record<string, string>)[status] ?? "Unknown status"; }
