@@ -325,9 +325,14 @@ button:disabled {
   }
 }
 
-/* taskman-pr-batch:a11y/link-focus-visible-20261225-162722 */
-a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-  border-radius: 3px;
+/* taskman-pr-batch:ui/workspace-print-styles-20261225-162722 */
+@media print {
+  button,
+  .btn {
+    box-shadow: none !important;
+  }
+  .panel {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
 }
