@@ -287,28 +287,40 @@ body {
   }
 }
 
-/* Dashboard overview refresh */
-.stats > .panel {
-  position: relative;
-  overflow: hidden;
-  padding: 22px;
-  background: linear-gradient(145deg, #171522, #111118 68%);
+/* Global interaction polish */
+.btn,
+.input,
+.table select {
+  transition:
+    border-color 0.16s,
+    background 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
 }
-.stats > .panel::after {
-  content: "";
-  position: absolute;
-  width: 92px;
-  height: 92px;
-  right: -34px;
-  top: -38px;
-  border-radius: 50%;
-  background: #a78bfa12;
+.btn:active {
+  transform: translateY(1px);
 }
-.stats .stat-value {
-  font-size: clamp(27px, 3vw, 34px);
-  letter-spacing: -1.5px;
+.btn:focus-visible,
+.input:focus-visible,
+.nav button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
 }
-.stats .stat-foot {
-  margin-top: 8px;
-  color: #a99ae0;
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+::selection {
+  color: #fff;
+  background: #7c3aed99;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
