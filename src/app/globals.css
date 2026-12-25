@@ -287,30 +287,40 @@ body {
   }
 }
 
-/* Team directory presentation */
-.team-panel .table td {
-  padding-top: 17px;
-  padding-bottom: 17px;
+/* Global interaction polish */
+.btn,
+.input,
+.table select {
+  transition:
+    border-color 0.16s,
+    background 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
 }
-.team-panel .avatar {
-  width: 34px;
-  height: 34px;
-  font-weight: 700;
-  font-size: 11px;
-  border: 1px solid #a78bfa35;
+.btn:active {
+  transform: translateY(1px);
 }
-.team-panel .pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #123025;
-  color: #86efac;
+.btn:focus-visible,
+.input:focus-visible,
+.nav button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
 }
-.team-panel .pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 8px #4ade8080;
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+::selection {
+  color: #fff;
+  background: #7c3aed99;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
