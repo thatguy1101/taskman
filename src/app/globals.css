@@ -287,23 +287,40 @@ body {
   }
 }
 
-/* Analytics and chart presentation */
-.chart {
-  min-height: 220px;
-  padding-top: 12px;
+/* Global interaction polish */
+.btn,
+.input,
+.table select {
+  transition:
+    border-color 0.16s,
+    background 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
 }
-.panel .recharts-cartesian-grid line {
-  stroke: #292936;
+.btn:active {
+  transform: translateY(1px);
 }
-.panel .recharts-tooltip-wrapper {
-  outline: none;
+.btn:focus-visible,
+.input:focus-visible,
+.nav button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
 }
-.panel .recharts-default-tooltip {
-  border: 1px solid #49405e !important;
-  border-radius: 10px !important;
-  background: #171522 !important;
-  box-shadow: 0 12px 36px #0007;
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
-.panel .recharts-tooltip-label {
-  color: #e8ddff !important;
+::selection {
+  color: #fff;
+  background: #7c3aed99;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
