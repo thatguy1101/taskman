@@ -325,10 +325,14 @@ button:disabled {
   }
 }
 
-/* taskman-pr-batch:ui/form-field-focus-20261225-162722 */
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+/* taskman-pr-batch:ui/workspace-print-styles-20261225-162722 */
+@media print {
+  button,
+  .btn {
+    box-shadow: none !important;
+  }
+  .panel {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
 }
