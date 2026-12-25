@@ -1,0 +1,1 @@
+export function filterTasksByDueRange<T extends { due: string }>(tasks: T[], start: string, end: string): T[] { const from = Date.parse(start); const to = Date.parse(end); if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) return []; return tasks.filter(task => { const date = Date.parse(task.due); return Number.isFinite(date) && date >= from && date <= to; }); }
