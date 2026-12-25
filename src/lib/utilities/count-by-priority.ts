@@ -1,0 +1,1 @@
+export function countTasksByPriority<T extends { priority: string }>(tasks: T[]): Record<string, number> { return tasks.reduce((counts, task) => ({ ...counts, [task.priority]: (counts[task.priority] || 0) + 1 }), {} as Record<string, number>); }
