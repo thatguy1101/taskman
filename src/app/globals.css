@@ -286,3 +286,24 @@ body {
     flex-direction: column;
   }
 }
+
+/* Analytics and chart presentation */
+.chart {
+  min-height: 220px;
+  padding-top: 12px;
+}
+.panel .recharts-cartesian-grid line {
+  stroke: #292936;
+}
+.panel .recharts-tooltip-wrapper {
+  outline: none;
+}
+.panel .recharts-default-tooltip {
+  border: 1px solid #49405e !important;
+  border-radius: 10px !important;
+  background: #171522 !important;
+  box-shadow: 0 12px 36px #0007;
+}
+.panel .recharts-tooltip-label {
+  color: #e8ddff !important;
+}
