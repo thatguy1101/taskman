@@ -1,0 +1,1 @@
+export function groupTasksByProject<T extends { project: string }>(tasks: T[]): Record<string, T[]> { return tasks.reduce((groups, task) => ({ ...groups, [task.project]: [...(groups[task.project] || []), task] }), {} as Record<string, T[]>); }
