@@ -407,7 +407,7 @@ export default function Home() {
           </div>
         )}
         {page === "Team" && (
-          <section className="panel">
+          <section className="panel team-panel">
             <div className="section-title">Workspace members</div>
             <table className="table">
               <thead>
