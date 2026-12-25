@@ -287,33 +287,40 @@ body {
   }
 }
 
-/* Sidebar navigation refinement */
-.sidebar {
-  position: relative;
-  box-shadow: 12px 0 36px #00000018;
-}
-.brand {
-  font-size: 24px;
-  letter-spacing: -1.4px;
-}
-.nav {
-  gap: 7px;
-}
-.nav button {
-  min-height: 42px;
-  border: 1px solid transparent;
+/* Global interaction polish */
+.btn,
+.input,
+.table select {
   transition:
-    background 0.18s,
-    color 0.18s,
-    border-color 0.18s,
-    transform 0.18s;
+    border-color 0.16s,
+    background 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
 }
-.nav button:hover {
-  transform: translateX(2px);
-  border-color: #a78bfa20;
+.btn:active {
+  transform: translateY(1px);
 }
-.nav button.active {
-  background: linear-gradient(100deg, #8b5cf626, #8b5cf60a);
-  border-color: #a78bfa30;
-  box-shadow: inset 2px 0 #a78bfa;
+.btn:focus-visible,
+.input:focus-visible,
+.nav button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+::selection {
+  color: #fff;
+  background: #7c3aed99;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
