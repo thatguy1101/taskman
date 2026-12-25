@@ -1,0 +1,1 @@
+export function isTaskOverdue(task: { due: string; status: string }, now = new Date()): boolean { return task.status !== "Done" && Number.isFinite(Date.parse(task.due)) && new Date(task.due).getTime() < new Date(now.toDateString()).getTime(); }
