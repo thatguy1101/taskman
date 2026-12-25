@@ -324,3 +324,10 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* taskman-pr-batch:fix/panel-content-overflow-20261225-162722 */
+.panel,
+.content-grid {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
