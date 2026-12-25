@@ -325,10 +325,14 @@ button:disabled {
   }
 }
 
-/* taskman-pr-batch:ui/table-row-scan-20261225-162722 */
-tbody tr {
-  transition: background-color 120ms ease;
-}
-tbody tr:hover {
-  background: color-mix(in srgb, currentColor 5%, transparent);
+/* taskman-pr-batch:ui/workspace-print-styles-20261225-162722 */
+@media print {
+  button,
+  .btn {
+    box-shadow: none !important;
+  }
+  .panel {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
 }
