@@ -324,3 +324,8 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* taskman-pr-batch:fix/table-small-screen-containment-20261225-162722 */
+table {
+  max-width: 100%;
+}
