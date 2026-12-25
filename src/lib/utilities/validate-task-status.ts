@@ -1,0 +1,1 @@
+export type TaskWorkflowStatus = "Todo" | "In progress" | "Review" | "Done"; export function isValidTaskStatus(value: string): value is TaskWorkflowStatus { return ["Todo", "In progress", "Review", "Done"].includes(value); }
