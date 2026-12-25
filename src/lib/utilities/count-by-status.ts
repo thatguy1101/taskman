@@ -1,0 +1,1 @@
+export function countTasksByStatus<T extends { status: string }>(tasks: T[]): Record<string, number> { return tasks.reduce((counts, task) => ({ ...counts, [task.status]: (counts[task.status] || 0) + 1 }), {} as Record<string, number>); }
