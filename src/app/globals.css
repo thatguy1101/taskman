@@ -286,3 +286,29 @@ body {
     flex-direction: column;
   }
 }
+
+/* Dashboard overview refresh */
+.stats > .panel {
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  background: linear-gradient(145deg, #171522, #111118 68%);
+}
+.stats > .panel::after {
+  content: "";
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  right: -34px;
+  top: -38px;
+  border-radius: 50%;
+  background: #a78bfa12;
+}
+.stats .stat-value {
+  font-size: clamp(27px, 3vw, 34px);
+  letter-spacing: -1.5px;
+}
+.stats .stat-foot {
+  margin-top: 8px;
+  color: #a99ae0;
+}
