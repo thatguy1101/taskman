@@ -324,3 +324,10 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* taskman-pr-batch:ui/checkbox-alignment-20261225-162722 */
+input[type="checkbox"],
+input[type="radio"] {
+  vertical-align: middle;
+  accent-color: currentColor;
+}
