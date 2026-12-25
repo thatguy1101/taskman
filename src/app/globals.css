@@ -286,3 +286,31 @@ body {
     flex-direction: column;
   }
 }
+
+/* Team directory presentation */
+.team-panel .table td {
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+.team-panel .avatar {
+  width: 34px;
+  height: 34px;
+  font-weight: 700;
+  font-size: 11px;
+  border: 1px solid #a78bfa35;
+}
+.team-panel .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #123025;
+  color: #86efac;
+}
+.team-panel .pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade8080;
+}
