@@ -1,0 +1,1 @@
+export function formatTaskDate(value: string, locale = "en-AU"): string { const date = new Date(value); return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(date) : "Invalid date"; }
