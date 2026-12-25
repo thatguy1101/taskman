@@ -287,31 +287,40 @@ body {
   }
 }
 
-/* Task table usability */
-.table {
-  border-spacing: 0;
-  font-variant-numeric: tabular-nums;
+/* Global interaction polish */
+.btn,
+.input,
+.table select {
+  transition:
+    border-color 0.16s,
+    background 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
 }
-.table th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: #111118;
-  font-size: 10px;
-  letter-spacing: 0.09em;
+.btn:active {
+  transform: translateY(1px);
 }
-.table tbody tr {
-  transition: background 0.16s ease;
+.btn:focus-visible,
+.input:focus-visible,
+.nav button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
 }
-.table tbody tr:hover {
-  background: #a78bfa0b;
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
-.table td {
-  line-height: 1.45;
+::selection {
+  color: #fff;
+  background: #7c3aed99;
 }
-.table td:first-child {
-  min-width: 190px;
-}
-.table .input {
-  min-height: 34px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
