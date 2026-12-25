@@ -346,7 +346,26 @@ export default function Home() {
                 ))}
               </select>
             </div>
-            <TaskTable tasks={filtered} changeStatus={changeStatus} />
+            {filtered.length === 0 ? (
+              <div className="empty-state">
+                <strong>No tasks found</strong>
+                <p>
+                  Try another search or clear the status filter to see more
+                  tasks.
+                </p>
+                <button
+                  className="btn"
+                  onClick={() => {
+                    setQuery("");
+                    setFilter("All");
+                  }}
+                >
+                  Clear filters
+                </button>
+              </div>
+            ) : (
+              <TaskTable tasks={filtered} changeStatus={changeStatus} />
+            )}
           </section>
         )}
         {page === "Projects" && (
@@ -388,7 +407,7 @@ export default function Home() {
           </div>
         )}
         {page === "Team" && (
-          <section className="panel">
+          <section className="panel team-panel">
             <div className="section-title">Workspace members</div>
             <table className="table">
               <thead>
@@ -458,6 +477,7 @@ export default function Home() {
         )}
         {showAdd && (
           <div
+            className="modal-backdrop"
             style={{
               position: "fixed",
               inset: 0,
@@ -469,6 +489,7 @@ export default function Home() {
           >
             <div
               className="panel"
+              modal-card
               style={{
                 width: "min(420px,90vw)",
                 boxShadow: "0 20px 80px #000",
