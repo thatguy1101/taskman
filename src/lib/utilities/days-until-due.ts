@@ -1,0 +1,1 @@
+export function daysUntilDue(due: string, now = new Date()): number | null { const date = new Date(due); if (!Number.isFinite(date.getTime())) return null; return Math.ceil((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000); }
