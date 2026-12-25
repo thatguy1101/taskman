@@ -1,0 +1,1 @@
+export function searchTasks<T extends { title: string; project: string; assignee: string }>(tasks: T[], query: string): T[] { const term = query.trim().toLowerCase(); return term ? tasks.filter(task => [task.title, task.project, task.assignee].some(value => value.toLowerCase().includes(term))) : [...tasks]; }
