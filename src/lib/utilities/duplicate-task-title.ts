@@ -1,0 +1,1 @@
+export function hasDuplicateTaskTitle<T extends { id?: number; title: string }>(tasks: T[], title: string, excludeId?: number): boolean { const normalized = title.trim().toLocaleLowerCase(); if (!normalized) return false; return tasks.some(task => task.id !== excludeId && task.title.trim().toLocaleLowerCase() === normalized); }
