@@ -1,0 +1,1 @@
+export function filterTasksByAssignee<T extends { assignee: string }>(tasks: T[], assignee: string): T[] { return tasks.filter(task => task.assignee.toLowerCase() === assignee.trim().toLowerCase()); }
