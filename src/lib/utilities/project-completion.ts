@@ -1,0 +1,1 @@
+export function getProjectCompletionRate<T extends { project: string; status: string }>(tasks: T[], project: string): number { const selected = tasks.filter(task => task.project === project); return selected.length ? Math.round(selected.filter(task => task.status === "Done").length / selected.length * 100) : 0; }
