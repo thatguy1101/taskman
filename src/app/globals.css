@@ -325,7 +325,14 @@ button:disabled {
   }
 }
 
-/* taskman-pr-batch:a11y/scroll-margin-focus-20261225-162722 */
-:focus {
-  scroll-margin-block: 1rem;
+/* taskman-pr-batch:ui/workspace-print-styles-20261225-162722 */
+@media print {
+  button,
+  .btn {
+    box-shadow: none !important;
+  }
+  .panel {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
 }
