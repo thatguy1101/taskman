@@ -1,0 +1,1 @@
+export function getUniqueTaskProjects<T extends { project: string }>(tasks: T[]): string[] { return [...new Set(tasks.map(task => task.project.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b)); }
