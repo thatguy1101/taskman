@@ -1,0 +1,1 @@
+export function groupTasksByStatus<T extends { status: string }>(tasks: T[]): Record<string, T[]> { return Object.groupBy ? Object.groupBy(tasks, task => task.status) as Record<string, T[]> : tasks.reduce((groups, task) => ({ ...groups, [task.status]: [...(groups[task.status] || []), task] }), {} as Record<string, T[]>); }
