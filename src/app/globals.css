@@ -286,3 +286,29 @@ body {
     flex-direction: column;
   }
 }
+
+/* Task search empty state */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 46px 18px;
+  text-align: center;
+  border: 1px dashed #393347;
+  border-radius: 12px;
+  background: #0d0d14;
+}
+.empty-state strong {
+  font-size: 14px;
+  color: #e8ddff;
+}
+.empty-state p {
+  max-width: 330px;
+  margin: 0;
+  color: #858594;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.empty-state .btn {
+  margin-top: 5px;
+}
