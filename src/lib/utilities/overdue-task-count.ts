@@ -1,0 +1,1 @@
+export function getOverdueTaskCount<T extends { due: string; status: string }>(tasks: T[], now = new Date()): number { return tasks.filter(task => task.status !== "Done" && Number.isFinite(Date.parse(task.due)) && new Date(task.due).getTime() < new Date(now.toDateString()).getTime()).length; }
