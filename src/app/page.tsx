@@ -346,7 +346,26 @@ export default function Home() {
                 ))}
               </select>
             </div>
-            <TaskTable tasks={filtered} changeStatus={changeStatus} />
+            {filtered.length === 0 ? (
+              <div className="empty-state">
+                <strong>No tasks found</strong>
+                <p>
+                  Try another search or clear the status filter to see more
+                  tasks.
+                </p>
+                <button
+                  className="btn"
+                  onClick={() => {
+                    setQuery("");
+                    setFilter("All");
+                  }}
+                >
+                  Clear filters
+                </button>
+              </div>
+            ) : (
+              <TaskTable tasks={filtered} changeStatus={changeStatus} />
+            )}
           </section>
         )}
         {page === "Projects" && (

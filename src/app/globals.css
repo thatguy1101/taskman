@@ -287,27 +287,40 @@ body {
   }
 }
 
-/* Task creation dialog */
-.modal-backdrop {
-  padding: 18px;
-  background: #050509d9 !important;
-  backdrop-filter: blur(8px);
+/* Global interaction polish */
+.btn,
+.input,
+.table select {
+  transition:
+    border-color 0.16s,
+    background 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
 }
-.modal-card {
-  width: min(460px, 100%) !important;
-  padding: 25px !important;
-  border-color: #51416f;
-  box-shadow:
-    0 28px 100px #000b,
-    0 0 0 1px #a78bfa12;
+.btn:active {
+  transform: translateY(1px);
 }
-.modal-card b {
-  font-size: 16px;
-  letter-spacing: -0.3px;
+.btn:focus-visible,
+.input:focus-visible,
+.nav button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
 }
-.modal-card .input {
-  min-height: 42px;
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
-.modal-card .toolbar {
-  margin-top: 5px;
+::selection {
+  color: #fff;
+  background: #7c3aed99;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
