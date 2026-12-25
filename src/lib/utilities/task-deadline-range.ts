@@ -1,0 +1,1 @@
+export function getTaskDeadlineRange(tasks: { due: string }[]): { earliest: string | null; latest: string | null } { const dates = tasks.map(task => task.due).filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value))).sort(); return { earliest: dates[0] ?? null, latest: dates[dates.length - 1] ?? null }; }
