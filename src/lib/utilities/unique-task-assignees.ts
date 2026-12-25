@@ -1,0 +1,1 @@
+export function getUniqueTaskAssignees<T extends { assignee: string }>(tasks: T[]): string[] { return [...new Set(tasks.map(task => task.assignee.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b)); }
