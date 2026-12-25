@@ -1,0 +1,1 @@
+export function compareTaskPriority(a: "Low" | "Medium" | "High", b: "Low" | "Medium" | "High"): number { return getRank(b) - getRank(a); } function getRank(value: "Low" | "Medium" | "High"): number { return ({ Low: 1, Medium: 2, High: 3 })[value]; }
