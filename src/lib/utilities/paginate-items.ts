@@ -1,0 +1,1 @@
+export function paginateItems<T>(items: T[], page: number, pageSize: number): T[] { if (!Number.isInteger(page) || !Number.isInteger(pageSize) || page < 1 || pageSize < 1) return []; return items.slice((page - 1) * pageSize, page * pageSize); }
