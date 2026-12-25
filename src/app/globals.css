@@ -325,9 +325,14 @@ button:disabled {
   }
 }
 
-/* taskman-pr-batch:ui/checkbox-alignment-20261225-162722 */
-input[type="checkbox"],
-input[type="radio"] {
-  vertical-align: middle;
-  accent-color: currentColor;
+/* taskman-pr-batch:ui/workspace-print-styles-20261225-162722 */
+@media print {
+  button,
+  .btn {
+    box-shadow: none !important;
+  }
+  .panel {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
 }
