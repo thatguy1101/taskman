@@ -1,56 +1,153 @@
+<div align="center">
+
 # Taskman
 
-Taskman is an intentionally imperfect operations and project-management dashboard. It is designed as a realistic maintenance/debugging exercise, not a polished tutorial project.
+**A focused workspace for projects, tasks, and team operations.**
 
-## Run locally
-1. Install Node.js 20+
-2. `npm install`
-3. `npm run dev`
-4. Open http://localhost:3000
+Track work, understand progress, and keep projects moving — all from one dashboard.
 
-The initial UI uses in-memory seed data; refreshing resets changes. PostgreSQL/Prisma schema is included for the backend implementation exercise.
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-149eca?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://www.typescriptlang.org/)
+[![Prisma](https://img.shields.io/badge/ORM-Prisma-2d3748?logo=prisma)](https://www.prisma.io/)
 
-## Current modules
-- Overview dashboard with activity chart and project progress
-- Task list with search, status filtering and inline status updates
-- Create-task modal
-- Project overview
-- Team directory
-- Analytics scaffold
-- Resources, Activity and Settings placeholders
+</div>
 
-## Deliberate technical debt
-This repository intentionally contains bugs and incomplete implementation. Treat it as a bug-bash target. Do not assume every odd behaviour is intentional; reproduce, document, test, then fix.
+---
 
-### Starter defect register
-| ID | Area | Issue |
-|---|---|---|
-| TM-001 | Data | Task updates are lost on refresh |
-| TM-002 | Tasks | Search and status filter state can become confusing when switching modules |
-| TM-003 | Tasks | Empty task titles are silently ignored without feedback |
-| TM-004 | Tasks | New tasks use a hard-coded project, assignee and due date |
-| TM-005 | Tasks | No duplicate-submit protection |
-| TM-006 | UX | Toast timeout is not cleaned up on unmount |
-| TM-007 | Dashboard | Project metrics are static and drift from task data |
-| TM-008 | Dashboard | Activity chart uses hard-coded sample data |
-| TM-009 | Accessibility | Modal has no focus trap, Escape handling or dialog semantics |
-| TM-010 | Accessibility | Icon-only buttons have no accessible names |
-| TM-011 | UI | Mobile sidebar labels disappear without accessible alternatives |
-| TM-012 | Team | Team task counts are hard-coded |
-| TM-013 | Projects | Project cards are not navigable |
-| TM-014 | API | No API layer exists yet |
-| TM-015 | Validation | No shared schema validation |
-| TM-016 | Testing | No unit, integration or end-to-end tests |
-| TM-017 | Architecture | Dashboard page owns navigation, state, modal and every module |
-| TM-018 | Reliability | `Math.max(...[])` fails for an empty task collection |
-| TM-019 | UX | Status changes have no optimistic/error state distinction |
-| TM-020 | Data | No audit history for task changes |
+## Overview
 
-## Suggested engineering workflow
-- Create a reproduction for each defect before changing code.
-- Add tests around fixed behaviour.
-- Keep the defect register updated.
-- Avoid cosmetic-only fixes when the underlying data flow is wrong.
+Taskman is a project and task management application designed to bring everyday team operations into one place. It combines a high-level workspace overview with practical task tracking, project visibility, and team information.
 
-## Stack
-Next.js 15, React 19, TypeScript, Tailwind CSS 4, Prisma, PostgreSQL, Zustand, Zod, Recharts.
+Taskman is under active development. The current release establishes the core interface and initial workflows; features and interfaces may evolve as the project grows.
+
+## Features
+
+- **Workspace dashboard** — task totals, progress summaries, and recent work.
+- **Task management** — create tasks, search by title or project, filter by status, and update task status.
+- **Project overview** — view project progress and task counts.
+- **Team directory** — browse workspace members, roles, and assigned workload.
+- **Analytics** — visualise task activity and completion trends.
+- **Responsive interface** — dark workspace UI for desktop and smaller screens.
+
+## Preview
+
+Add a screenshot when one is available:
+
+```md
+![Taskman dashboard](./docs/images/dashboard.png)
+```
+
+## Tech stack
+
+| Technology | Purpose |
+| --- | --- |
+| [Next.js](https://nextjs.org/) | Application framework |
+| [React](https://react.dev/) | User interface |
+| [TypeScript](https://www.typescriptlang.org/) | Type-safe development |
+| [Tailwind CSS](https://tailwindcss.com/) | Styling |
+| [Prisma](https://www.prisma.io/) | Database ORM |
+| [PostgreSQL](https://www.postgresql.org/) | Database |
+| [Recharts](https://recharts.org/) | Charts and visualisations |
+| [Zustand](https://zustand.docs.pmnd.rs/) | Client state management |
+| [Zod](https://zod.dev/) | Schema validation |
+
+Some listed technologies are planned for upcoming implementation and are not yet used throughout the application.
+
+## Getting started
+
+### Requirements
+
+- Node.js 20 or later
+- npm
+- PostgreSQL (when database integration is enabled)
+
+### Installation
+
+```bash
+git clone https://github.com/YOUR_USERNAME/taskman.git
+cd taskman
+npm install
+```
+
+### Environment setup
+
+Copy `.env.example` to `.env` and update `DATABASE_URL` with your PostgreSQL connection string when configuring the database.
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Project structure
+
+```text
+taskman/
+├── prisma/
+│   └── schema.prisma
+├── src/
+│   ├── app/
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   └── lib/
+│       └── data.ts
+├── .env.example
+├── next.config.ts
+├── package.json
+└── tsconfig.json
+```
+
+## Development status
+
+Taskman is an early-stage project. The dashboard and initial task workflows are in place, while persistent storage, authentication, API routes, and several workspace modules remain in development.
+
+### Current limitations
+
+- Task changes currently live in client-side state and reset on page reload.
+- Project and team information currently uses sample data.
+- Some navigation sections are placeholders.
+- Authentication and role-based access control are not implemented.
+- Automated test coverage has not yet been established.
+
+## Contributing
+
+Bug reports, suggestions, and pull requests are welcome.
+
+1. Fork the repository.
+2. Create a branch for your change:
+   ```bash
+   git checkout -b fix/short-description
+   ```
+3. Make a focused change and test the affected workflow.
+4. Commit with a descriptive message:
+   ```bash
+   git commit -m "fix: describe the change"
+   ```
+5. Push your branch and open a pull request.
+
+### Pull request guidelines
+
+- Explain the problem and the behaviour before and after your change.
+- Include reproduction steps for bug fixes.
+- Keep pull requests focused on one issue where possible.
+- Add or update tests when practical.
+- Include screenshots for visible UI changes.
+
+## Roadmap
+
+- [ ] Persistent task storage
+- [ ] Project creation and editing
+- [ ] REST API and request validation
+- [ ] Authentication and workspace permissions
+- [ ] Resource management
+- [ ] Notifications and activity history
+- [ ] Expanded analytics and reporting
+- [ ] Automated unit and end-to-end tests
+
+## License
+
+Distributed under the MIT License. See [`LICENSE`](./LICENSE) for details.
