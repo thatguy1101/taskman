@@ -324,3 +324,11 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* taskman-pr-batch:ui/form-control-typography-20261225-162722 */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
