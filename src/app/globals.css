@@ -325,16 +325,14 @@ button:disabled {
   }
 }
 
-/* taskman-pr-batch:ui/button-interaction-feedback-20261225-162722 */
-button,
-.btn {
-  transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    opacity 140ms ease,
-    transform 140ms ease;
-}
-button:active:not(:disabled),
-.btn:active:not(:disabled) {
-  transform: translateY(1px);
+/* taskman-pr-batch:ui/workspace-print-styles-20261225-162722 */
+@media print {
+  button,
+  .btn {
+    box-shadow: none !important;
+  }
+  .panel {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
 }
