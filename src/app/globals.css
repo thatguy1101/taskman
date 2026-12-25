@@ -286,3 +286,25 @@ body {
     flex-direction: column;
   }
 }
+
+/* Project workspace cards */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 190px;
+  background: linear-gradient(145deg, #171522, #111118 72%);
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: #8b5cf666;
+}
+.project-card .stat-value {
+  font-size: 32px;
+  letter-spacing: -1.2px;
+}
+.project-card > div[style*="height: 6px"] {
+  box-shadow: 0 0 16px #a78bfa25;
+}

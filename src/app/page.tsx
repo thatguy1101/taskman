@@ -352,7 +352,7 @@ export default function Home() {
         {page === "Projects" && (
           <div className="content-grid">
             {projects.map((p) => (
-              <section className="panel" key={p.name}>
+              <section className="panel project-card" key={p.name}>
                 <div
                   style={{ display: "flex", justifyContent: "space-between" }}
                 >
