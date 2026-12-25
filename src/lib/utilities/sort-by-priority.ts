@@ -1,0 +1,1 @@
+export function sortTasksByPriority<T extends { priority: "Low" | "Medium" | "High" }>(tasks: T[]): T[] { const rank = { Low: 1, Medium: 2, High: 3 }; return [...tasks].sort((a, b) => rank[b.priority] - rank[a.priority]); }
