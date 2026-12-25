@@ -458,6 +458,7 @@ export default function Home() {
         )}
         {showAdd && (
           <div
+            className="modal-backdrop"
             style={{
               position: "fixed",
               inset: 0,
@@ -469,6 +470,7 @@ export default function Home() {
           >
             <div
               className="panel"
+              modal-card
               style={{
                 width: "min(420px,90vw)",
                 boxShadow: "0 20px 80px #000",

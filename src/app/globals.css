@@ -286,3 +286,28 @@ body {
     flex-direction: column;
   }
 }
+
+/* Task creation dialog */
+.modal-backdrop {
+  padding: 18px;
+  background: #050509d9 !important;
+  backdrop-filter: blur(8px);
+}
+.modal-card {
+  width: min(460px, 100%) !important;
+  padding: 25px !important;
+  border-color: #51416f;
+  box-shadow:
+    0 28px 100px #000b,
+    0 0 0 1px #a78bfa12;
+}
+.modal-card b {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+.modal-card .input {
+  min-height: 42px;
+}
+.modal-card .toolbar {
+  margin-top: 5px;
+}
