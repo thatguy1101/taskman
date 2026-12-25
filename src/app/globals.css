@@ -325,9 +325,14 @@ button:disabled {
   }
 }
 
-/* taskman-pr-batch:ui/sidebar-navigation-hit-area-20261225-162722 */
-.sidebar a {
-  min-height: 2.5rem;
-  display: flex;
-  align-items: center;
+/* taskman-pr-batch:ui/workspace-print-styles-20261225-162722 */
+@media print {
+  button,
+  .btn {
+    box-shadow: none !important;
+  }
+  .panel {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
 }
